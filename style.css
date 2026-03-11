@@ -1,0 +1,288 @@
+:root {
+    --black: #000000;
+    --dark-gray: #121212;
+    --card-gray: #181818;
+    --card-hover: #282828;
+    --spotify-green: #1DB954;
+    --text-white: #ffffff;
+    --text-gray: #b3b3b3;
+}
+
+body {
+    background-color: var(--black);
+    color: var(--text-white);
+    font-family: 'Circular', sans-serif;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* --- Header --- */
+.top-bar {
+    height: 64px;
+    background-color: var(--black);
+    z-index: 1000;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    width: 400px;
+    padding: 6px 15px;
+    background-color: #242424;
+    border-radius: 500px;
+}
+
+.search-bar input {
+    width: 100%;
+    margin-left: 10px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.home-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    background-color: #1f1f1f;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.btn-white {
+    padding: 8px 20px;
+    background-color: white;
+    color: black;
+    border: none;
+    border-radius: 500px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-text {
+    margin: 0 10px;
+    background: transparent;
+    color: var(--text-gray);
+    border: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* --- Layout Principal --- */
+.main-wrapper {
+    display: flex;
+    gap: 8px;
+    height: calc(100vh - 130px);
+    padding: 8px;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 320px;
+}
+
+.sidebar-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 16px;
+    background-color: var(--dark-gray);
+    border-radius: 8px;
+}
+
+.box-container {
+    margin-bottom: 10px;
+    padding: 16px;
+    background-color: #1f1f1f;
+    border-radius: 8px;
+}
+
+.nav-link {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text-gray);
+    text-align: left;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.library-card {
+    padding: 16px;
+    background-color: #242424;
+    border-radius: 8px;
+}
+
+.btn-spotify-white {
+    margin-top: 10px;
+    padding: 6px 16px;
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+/* --- Sidebar Footer --- */
+.legal-links a {
+    margin-right: 12px;
+    color: var(--text-gray);
+    text-decoration: none;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.btn-lang {
+    display: block;
+    width: fit-content;
+    margin-top: 15px;
+    padding: 5px 15px;
+    background: transparent;
+    color: white;
+    border: 1px solid #727272;
+    border-radius: 500px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* --- Conteúdo Principal --- */
+.main-content {
+    flex: 1;
+    padding: 24px;
+    background: linear-gradient(to bottom, #1f1f1f, var(--dark-gray) 30%);
+    border-radius: 8px;
+    overflow-y: auto;
+}
+
+/* --- Cards de Música/Artista --- */
+.spotify-card {
+    height: 100%;
+    padding: 15px;
+    background-color: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.spotify-card:hover {
+    background-color: var(--card-hover);
+}
+
+.img-container {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.spotify-card img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    background-color: #333;
+    border-radius: 6px;
+}
+
+.artist img {
+    border-radius: 50%;
+}
+
+.play-hover {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--spotify-green);
+    color: black;
+    border-radius: 50%;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: 0.3s;
+}
+
+.spotify-card:hover .play-hover {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-title {
+    margin: 0;
+    font-weight: bold;
+    font-size: 0.9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card-desc {
+    margin-top: 4px;
+    color: var(--text-gray);
+    font-size: 0.8rem;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 6px;
+}
+
+/* --- Footer Premium --- */
+.footer-premium {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    height: 66px;
+    padding: 11px 24px;
+    background: linear-gradient(90deg, #af2896 0%, #509bf5 100%);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-premium .title {
+    margin-bottom: 4px;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.footer-premium .subtitle {
+    margin: 0;
+    color: white;
+    font-size: 14px;
+}
+
+.btn-subscribe {
+    padding: 10px 24px;
+    background-color: white;
+    color: black;
+    border: none;
+    border-radius: 500px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-subscribe:hover {
+    transform: scale(1.05);
+}
